@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literasi Jalanan Tarakan| Neo-Brutalist Style Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Ranchers&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        volt: '#CCFF00',
+                        dark: '#121212',
+                    },
+                    fontFamily: {
+                        ranchers: ['Ranchers', 'cursive'],
+                        space: ['"Space Mono"', 'monospace'],
+                        jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        archivo: ['Archivo', 'sans-serif'],
+                    },
+                    borderWidth: {
+                        '4': '4px',
+                        '8': '8px',
+                    },
+                    boxShadow: {
+                        'neo-white': '8px 8px 0px 0px rgba(255, 255, 255, 1)',
+                        'neo-black': '8px 8px 0px 0px rgba(0, 0, 0, 1)',
+                        'neo-sm': '4px 4px 0px 0px rgba(0, 0, 0, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base settings to enforce the brutalist aesthetic */
+        body {
+            background-color: #121212;
+            color: #FFFFFF;
+            overflow-x: hidden; /* Prevent horizontal scroll from rotated elements */
+        }
+
+        /* Utility for vertical text in the sidebar */
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg); /* Read top to bottom */
+            letter-spacing: 0.1em;
+        }
+
+        /* Neo-brutalist Button Hover Interactions */
+        /* Translate the button down/right to 'fill' the shadow gap, and remove the shadow */
+        .btn-neo {
+            transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out, background-color 0.2s ease-in-out;
+        }
+        
+        .btn-neo:active, .btn-neo.active-state {
+            transform: translate(8px, 8px);
+            box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+        }
+
+        .btn-neo-sm:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+        }
+
+        /* Waitlist Input Focus State */
+        .brutal-input:focus {
+            outline: none;
+            background-color: #f3f4f6; /* slightly darker white on focus */
+        }
+
+        /* Custom Scrollbar for a raw feel */
+        ::-webkit-scrollbar {
+            width: 16px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212;
+            border-left: 4px solid #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CCFF00;
+            border: 4px solid #000;
+        }
+        
+        /* Utility for the giant background numbers */
+        .watermark-number {
+            position: absolute;
+            font-size: 20rem; /* Massive size */
+            color: #000;
+            opacity: 0.03; /* Extremely low opacity */
+            top: -20%;
+            right: -10%;
+            z-index: 0;
+            pointer-events: none;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="font-jakarta antialiased selection:bg-volt selection:text-black min-h-screen flex flex-col md:flex-row">
+
+    
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col relative w-full md:w-[calc(100%-200px)] border-r-0 md:border-r-[8px] border-black pb-32">
+        
+        <!-- HEADER NAVIGATION -->
+        <header class="sticky top-0 z-50 bg-white border-b-4 border-black px-6 py-4 flex justify-between items-center text-black">
+            <!-- Logo area -->
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-black flex items-center justify-center transform -rotate-3 border-2 border-black">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter" class="text-white">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                    </svg>
+                </div>
+                <span class="font-jakarta font-extrabold text-3xl uppercase tracking-tighter">Literasi Jalanan Tarakan</span>
+            </div>
+            
+            <!-- Right Actions -->
+            <div class="hidden sm:flex items-center gap-6">
+                <span class="font-space font-bold uppercase tracking-widest text-xs border-2 border-black px-2 py-1 bg-volt shadow-neo-sm transform rotate-2">
+                    V 2.0.26
+                </span>
+                <button class="btn-neo-sm font-space font-bold uppercase text-sm bg-black text-white px-6 py-3 border-4 border-black shadow-neo-sm rounded-[8px] hover:bg-volt hover:text-black transition-colors">
+                    Join Beta
+                </button>
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section class="relative bg-dark px-6 py-24 md:py-32 border-b-[8px] border-black overflow-hidden flex flex-col items-center text-center md:items-start md:text-left z-10">
+            
+            <!-- Sticker Badge -->
+            <div class="inline-block bg-white border-4 border-black px-4 py-2 transform -rotate-2 mb-8 shadow-neo-sm z-20">
+                <span class="font-space font-bold uppercase text-black tracking-widest text-sm">
+                    // Redefining Output
+                </span>
+            </div>
+
+            <!-- Massive Headline -->
+            <h1 class="font-ranchers text-white text-7xl sm:text-[100px] md:text-[130px] lg:text-[180px] leading-[0.85] uppercase mb-6 drop-shadow-[6px_6px_0px_#000] md:drop-shadow-[8px_8px_0px_#000] z-20">
+                Ship<br>Faster
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="font-jakarta italic text-xl md:text-2xl text-gray-300 max-w-2xl mb-12 z-20">
+                The industrial-grade framework for teams that prefer shipping product over debating soft shadows.
+            </p>
+
+            <!-- Brutalist Form Component -->
+            <div class="w-full max-w-xl flex shadow-neo-black border-4 border-black z-20">
+                <input type="email" placeholder="ENTER COMM LINK..." class="brutal-input flex-1 bg-white text-black font-space font-bold uppercase px-6 py-4 md:py-6 text-sm md:text-base rounded-none border-none">
+                <button class="btn-neo bg-volt border-l-4 border-black text-black font-ranchers text-2xl md:text-3xl px-8 py-4 md:py-6 uppercase hover:bg-black hover:text-white transition-colors duration-200">
+                    Deploy
+                </button>
+            </div>
+            
+            <!-- Decorative background element -->
+            <div class="absolute -bottom-20 -right-20 w-96 h-96 bg-volt opacity-10 rounded-full blur-3xl z-0 pointer-events-none"></div>
+        </section>
+
+        <!-- SOCIAL PROOF STICKER BAR -->
+        <section class="bg-white border-b-[8px] border-black py-16 px-6 overflow-hidden relative z-10">
+            <div class="flex flex-wrap justify-center gap-8 md:gap-12 max-w-7xl mx-auto">
+                
+                <!-- Sticker 1 -->
+                <div class="bg-dark border-4 border-black p-4 flex items-center gap-4 transform rotate-2 hover:rotate-0 transition-transform shadow-neo-sm max-w-xs">
+                    <img src="https://placehold.co/60x60/CCFF00/000000?text=JD&font=space" alt="Avatar" class="w-12 h-12 border-2 border-black object-cover">
+                    <p class="font-space text-xs font-bold uppercase text-white tracking-wider">
+                        "Finally, a framework that doesn't feel like a marshmallow."
+                    </p>
+                </div>
+
+                <!-- Sticker 2 -->
+                <div class="bg-volt border-4 border-black p-4 flex items-center gap-4 transform -rotate-1 hover:rotate-0 transition-transform shadow-neo-sm max-w-xs">
+                    <img src="https://placehold.co/60x60/FFFFFF/000000?text=MK&font=space" alt="Avatar" class="w-12 h-12 border-2 border-black object-cover">
+                    <p class="font-space text-xs font-bold uppercase text-black tracking-wider">
+                        "Development speed increased by 400%. Pure brutal efficiency."
+                    </p>
+                </div>
+
+                <!-- Sticker 3 -->
+                <div class="bg-white border-4 border-black p-4 flex items-center gap-4 transform rotate-3 hover:rotate-0 transition-transform shadow-neo-sm max-w-xs hidden md:flex">
+                    <img src="https://placehold.co/60x60/121212/FFFFFF?text=AL&font=space" alt="Avatar" class="w-12 h-12 border-2 border-black object-cover">
+                    <p class="font-space text-xs font-bold uppercase text-black tracking-wider">
+                        "We replaced our design system with 3 colors and hard borders."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HIGH-IMPACT COMPARISON SECTION -->
+        <section class="bg-dark border-b-[8px] border-black z-10">
+            
+            <!-- Row 1 -->
+            <div class="flex flex-col lg:flex-row w-full border-b-[8px] border-black">
+                <!-- Left (Old) -->
+                <div class="w-full lg:w-1/2 bg-black p-12 lg:p-20 border-b-4 lg:border-b-0 lg:border-r-4 border-black flex flex-col justify-center">
+                    <span class="font-space font-bold uppercase text-slate-500 tracking-[0.2em] mb-4 block">/// The Old Way</span>
+                    <h2 class="font-ranchers text-slate-600 text-6xl md:text-[80px] uppercase leading-none">
+                        Soft &<br>Slow
+                    </h2>
+                </div>
+                <!-- Right (New) -->
+                <div class="w-full lg:w-1/2 bg-volt p-12 lg:p-20 border-t-4 lg:border-t-0 lg:border-l-4 border-black flex flex-col justify-center">
+                    <span class="font-space font-bold uppercase text-black tracking-[0.2em] mb-4 block">/// The Better Way</span>
+                    <h2 class="font-ranchers text-black text-6xl md:text-[80px] uppercase leading-none drop-shadow-[4px_4px_0px_#FFFFFF]">
+                        Hard &<br>Fast
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="flex flex-col lg:flex-row w-full">
+                <!-- Left (Old) -->
+                <div class="w-full lg:w-1/2 bg-black p-12 lg:p-20 border-b-4 lg:border-b-0 lg:border-r-4 border-black flex flex-col justify-center">
+                    <span class="font-space font-bold uppercase text-slate-500 tracking-[0.2em] mb-4 block">/// The Old Way</span>
+                    <h2 class="font-ranchers text-slate-600 text-6xl md:text-[80px] uppercase leading-none">
+                        Endless<br>Meetings
+                    </h2>
+                </div>
+                <!-- Right (New) -->
+                <div class="w-full lg:w-1/2 bg-white p-12 lg:p-20 border-t-4 lg:border-t-0 lg:border-l-4 border-black flex flex-col justify-center">
+                    <span class="font-space font-bold uppercase text-black tracking-[0.2em] mb-4 block">/// The Better Way</span>
+                    <h2 class="font-ranchers text-black text-6xl md:text-[80px] uppercase leading-none drop-shadow-[4px_4px_0px_#CCFF00]">
+                        Execute<br>Relentlessly
+                    </h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS BLUEPRINT -->
+        <section class="bg-dark p-8 md:p-16 lg:p-24 border-b-[8px] border-black relative z-10">
+            <h2 class="font-ranchers text-white text-5xl md:text-7xl uppercase mb-16 text-center drop-shadow-[6px_6px_0px_#000]">
+                Protocol Sequences
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-7xl mx-auto">
+                
+                <!-- Card 1 -->
+                <div class="bg-white border-[8px] border-black p-8 relative shadow-neo-white min-h-[300px] flex flex-col justify-between overflow-hidden">
+                    <div class="watermark-number font-ranchers">1</div>
+                    <div class="z-10 relative">
+                        <div class="inline-block bg-volt border-4 border-black px-3 py-1 transform -rotate-3 mb-6">
+                            <span class="font-space font-bold text-black uppercase text-sm">Step 01</span>
+                        </div>
+                        <h3 class="font-archivo font-black text-black text-3xl uppercase mb-4">Eradicate<br>Friction</h3>
+                        <p class="font-jakarta text-black font-medium text-lg leading-snug">
+                            Remove all unnecessary decision-making regarding borders, shadows, and corner radii.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white border-[8px] border-black p-8 relative shadow-neo-white min-h-[300px] flex flex-col justify-between overflow-hidden transform md:translate-y-8">
+                    <div class="watermark-number font-ranchers">2</div>
+                    <div class="z-10 relative">
+                        <div class="inline-block bg-black border-4 border-black px-3 py-1 transform rotate-2 mb-6">
+                            <span class="font-space font-bold text-volt uppercase text-sm">Step 02</span>
+                        </div>
+                        <h3 class="font-archivo font-black text-black text-3xl uppercase mb-4">Standardize<br>Components</h3>
+                        <p class="font-jakarta text-black font-medium text-lg leading-snug">
+                            Deploy strictly controlled, high-contrast UI elements that refuse to be ignored.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white border-[8px] border-black p-8 relative shadow-neo-white min-h-[300px] flex flex-col justify-between overflow-hidden">
+                    <div class="watermark-number font-ranchers">3</div>
+                    <div class="z-10 relative">
+                        <div class="inline-block bg-volt border-4 border-black px-3 py-1 transform -rotate-1 mb-6">
+                            <span class="font-space font-bold text-black uppercase text-sm">Step 03</span>
+                        </div>
+                        <h3 class="font-archivo font-black text-black text-3xl uppercase mb-4">Maximize<br>Output</h3>
+                        <p class="font-jakarta text-black font-medium text-lg leading-snug">
+                            Launch immediately. Iterate publicly. Apologize for nothing.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SPECIAL COMPONENTS SECTION -->
+        <section class="bg-volt border-b-[8px] border-black p-8 md:p-16 lg:p-24 z-10 flex flex-col items-center">
+            
+            <div class="inline-block bg-black text-white border-4 border-black px-6 py-2 transform rotate-1 mb-12 shadow-neo-white">
+                <span class="font-space font-bold uppercase tracking-widest text-lg">
+                    // System Status: Critical
+                </span>
+            </div>
+
+            <h2 class="font-ranchers text-black text-5xl md:text-7xl uppercase mb-12 text-center drop-shadow-[4px_4px_0px_#FFFFFF]">
+                Deployment Initiating
+            </h2>
+
+            <!-- Brutalist Countdown Timer -->
+            <div class="flex flex-wrap justify-center gap-4 md:gap-8 mb-20" id="countdown-container">
+                <!-- Days -->
+                <div class="bg-white border-4 border-black w-24 h-24 md:w-32 md:h-32 flex flex-col items-center justify-center shadow-neo-black">
+                    <span class="font-archivo font-black text-4xl md:text-5xl text-black">14</span>
+                    <span class="font-space font-bold text-xs md:text-sm text-black uppercase mt-2">Days</span>
+                </div>
+                <!-- Hours -->
+                <div class="bg-dark border-4 border-black w-24 h-24 md:w-32 md:h-32 flex flex-col items-center justify-center shadow-neo-black">
+                    <span class="font-archivo font-black text-4xl md:text-5xl text-white">08</span>
+                    <span class="font-space font-bold text-xs md:text-sm text-volt uppercase mt-2">Hours</span>
+                </div>
+                <!-- Minutes -->
+                <div class="bg-white border-4 border-black w-24 h-24 md:w-32 md:h-32 flex flex-col items-center justify-center shadow-neo-black">
+                    <span class="font-archivo font-black text-4xl md:text-5xl text-black" id="minutes">45</span>
+                    <span class="font-space font-bold text-xs md:text-sm text-black uppercase mt-2">Mins</span>
+                </div>
+                <!-- Seconds -->
+                <div class="bg-dark border-4 border-black w-24 h-24 md:w-32 md:h-32 flex flex-col items-center justify-center shadow-neo-black">
+                    <span class="font-archivo font-black text-4xl md:text-5xl text-volt" id="seconds">00</span>
+                    <span class="font-space font-bold text-xs md:text-sm text-white uppercase mt-2">Secs</span>
+                </div>
+            </div>
+
+            <!-- Integrated Waitlist Form -->
+            <div class="bg-white p-8 md:p-12 border-[8px] border-black shadow-neo-black max-w-3xl w-full text-center transform -rotate-1">
+                <h3 class="font-archivo font-black text-black text-3xl md:text-4xl uppercase mb-6">Secure Access Vector</h3>
+                <p class="font-jakarta text-gray-700 font-medium text-lg mb-8">
+                    Authorized personnel only. Enter credentials to reserve allocation in the next deployment cycle.
+                </p>
+                
+                <form class="flex flex-col sm:flex-row w-full border-4 border-black shadow-neo-black" onsubmit="event.preventDefault(); alert('Access Requested. Awaiting Clearance.');">
+                    <input type="text" placeholder="AUTH_ID // EMAIL..." required class="brutal-input flex-1 bg-white text-black font-space font-bold uppercase px-6 py-4 md:py-5 text-sm md:text-base border-b-4 sm:border-b-0 sm:border-r-4 border-black w-full focus:bg-gray-100">
+                    <button type="submit" class="btn-neo bg-black text-white font-ranchers text-2xl px-8 py-4 md:py-5 uppercase hover:bg-volt hover:text-black transition-colors w-full sm:w-auto">
+                        Authorize
+                    </button>
+                </form>
+            </div>
+
+        </section>
+        
+        <footer class="bg-black text-white py-12 border-t-8 border-volt text-center z-10">
+             <span class="font-space font-bold uppercase text-volt tracking-widest block mb-4">// END OF FILE</span>
+             <p class="font-jakarta text-sm text-gray-500">DISRUPTOR FRAMEWORK v2.0.26 © ALL RIGHTS RESERVED.</p>
+        </footer>
+
+    </main>
+
+    <!-- STRUCTURAL SIDEBAR (Fixed on right for large screens) -->
+    <aside class="hidden md:flex flex-col fixed right-0 top-0 h-screen w-[200px] bg-dark border-l-[8px] border-black z-50">
+        
+        <!-- Top filler -->
+        <div class="h-20 border-b-[4px] border-black bg-black flex items-center justify-center">
+            <div class="w-4 h-4 bg-volt rounded-full animate-pulse border-2 border-black"></div>
+        </div>
+
+        <!-- Blueprint Tab: DESIGN -->
+        <div class="flex-1 border-b-[4px] border-black bg-white flex items-center justify-center group cursor-pointer hover:bg-volt transition-colors">
+            <span class="vertical-text font-archivo font-black text-black text-4xl tracking-[0.2em] group-hover:text-black">
+                DESIGN
+            </span>
+        </div>
+
+        <!-- Blueprint Tab: BUILD -->
+        <div class="flex-1 border-b-[4px] border-black bg-dark flex items-center justify-center group cursor-pointer hover:bg-volt transition-colors">
+            <span class="vertical-text font-archivo font-black text-white text-4xl tracking-[0.2em] group-hover:text-black">
+                BUILD
+            </span>
+        </div>
+
+        <!-- Blueprint Tab: SHIP -->
+        <div class="flex-1 border-b-[4px] border-black bg-white flex items-center justify-center group cursor-pointer hover:bg-black transition-colors">
+            <span class="vertical-text font-archivo font-black text-black text-4xl tracking-[0.2em] group-hover:text-volt">
+                SHIP
+            </span>
+        </div>
+        
+        <!-- Bottom info block -->
+        <div class="h-32 bg-volt flex flex-col items-center justify-center p-4">
+             <span class="font-space font-bold text-black text-xs text-center uppercase">
+                Status:<br>Operational
+             </span>
+        </div>
+    </aside>
+
+    <!-- Mobile Warning (Visible only on small screens to indicate the sidebar is missing) -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full bg-black border-t-4 border-volt p-2 text-center z-50">
+        <span class="font-space text-[10px] text-volt uppercase font-bold tracking-widest">
+            Mobile layout active. View on desktop for full structural schematic.
+        </span>
+    </div>
+
+    <script>
+        // Simple script to make the seconds and minutes tick down for visual effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const minEl = document.getElementById('minutes');
+            const secEl = document.getElementById('seconds');
+            
+            let m = 45;
+            let s = 0;
+
+            setInterval(() => {
+                s--;
+                if (s < 0) {
+                    s = 59;
+                    m--;
+                    if (m < 0) m = 59;
+                }
+                
+                // Format with leading zeros
+                secEl.textContent = s.toString().padStart(2, '0');
+                minEl.textContent = m.toString().padStart(2, '0');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
